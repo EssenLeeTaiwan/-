@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>憲法法庭停擺時鐘</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            font-size: 48px;
+            color: #333;
+        }
+        #timer {
+            font-size: 36px;
+            margin-top: 20px;
+            color: #555;
+        }
+        .label {
+            font-size: 24px;
+            color: #888;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <h1>憲法法庭停擺中</h1>
+    <div class="label">從 2025年1月25日 0點 開始</div>
+    <div id="timer">載入中...</div>
+
+    <script>
+        // 停擺開始時間（設定成 2025-01-25 00:00:00）
+        const startDate = new Date("2025-01-25T00:00:00");
+
+        function updateTimer() {
+            const now = new Date();
+            let diff = Math.floor((now - startDate) / 1000); // 總秒數
+
+            const days = Math.floor(diff / 86400);
+            diff %= 86400; // 剩下的秒數
+            const hours = Math.floor(diff / 3600);
+            diff %= 3600;
+            const minutes = Math.floor(diff / 60);
+            const seconds = diff % 60;
+
+            // 前面補零
+            const pad = n => n.toString().padStart(2, '0');
+            document.getElementById('timer').textContent = 
+                `${days}天 ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+        }
+
+        // 馬上執行一次，之後每秒執行
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
